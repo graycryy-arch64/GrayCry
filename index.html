@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GrayCry | Cyber Portfolio</title>
+
+<meta name="description" content="GrayCry - Independent Cyber Enthusiast, Technology and Cybersecurity Portfolio.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050608;
+    --panel: rgba(15, 18, 24, 0.82);
+    --red: #ff244c;
+    --red-light: #ff5473;
+    --white: #f3f3f3;
+    --gray: #9298a5;
+    --border: rgba(255, 36, 76, 0.22);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,36,76,.10), transparent 35%),
+        radial-gradient(circle at 80% 70%, rgba(90,20,60,.12), transparent 40%);
+    z-index: -2;
+}
+
+.grid-bg {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVBAR */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 6, 8, .85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 17px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--red);
+    text-shadow: 0 0 15px var(--red);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 70px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255,36,76,.06);
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: var(--red-light);
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--red);
+    animation: pulse 1.5s infinite;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(45px, 10vw, 105px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-shadow: 0 0 30px rgba(255,36,76,.25);
+    animation: appear 1.2s ease;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero h2 {
+    margin-top: 15px;
+    font-size: clamp(18px, 4vw, 27px);
+    color: var(--gray);
+    letter-spacing: 5px;
+    font-weight: 500;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 25px auto;
+    color: #a8adb8;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border: 1px solid var(--red);
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: transparent;
+    box-shadow: 0 0 25px rgba(255,36,76,.35);
+}
+
+.btn-outline {
+    color: var(--red-light);
+}
+
+.btn-outline:hover {
+    background: rgba(255,36,76,.12);
+}
+
+/* SECTION */
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title small {
+    color: var(--red);
+    letter-spacing: 5px;
+    font-size: 14px;
+}
+
+.section-title h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 5vw, 40px);
+    margin-top: 15px;
+}
+
+.section-title h2 span {
+    color: var(--red);
+}
+
+.section-title p {
+    color: var(--gray);
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* ABOUT */
+
+.about-box {
+    max-width: 950px;
+    margin: auto;
+    padding: 40px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-box::before {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 100%;
+    background: var(--red);
+    left: 0;
+    top: 0;
+    box-shadow: 0 0 20px var(--red);
+}
+
+.about-box p {
+    color: #b4bac5;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+.about-box strong {
+    color: var(--red-light);
+}
+
+.principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.principle {
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(255,255,255,.02);
+    text-align: center;
+}
+
+.principle h3 {
+    color: var(--red-light);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.principle p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: rgba(255,255,255,.015);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.project-card::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 0;
+    left: -100%;
+    background: var(--red);
+    transition: .5s;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--red);
+    box-shadow: 0 15px 40px rgba(255,36,76,.08);
+}
+
+.project-card:hover::after {
+    left: 0;
+}
+
+.project-number {
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+.project-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+.project-card p {
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.project-card .team {
+    margin-top: 25px;
+    color: var(--red-light);
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.project-tag {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    color: var(--red-light);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* SKILLS */
+
+.skills-container {
+    max-width: 850px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.skill {
+    border: 1px solid var(--border);
+    background: var(--panel);
+    padding: 25px;
+}
+
+.skill h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.skill p {
+    color: var(--gray);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+/* CONTACT */
+
+.contact-box {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    padding: 45px 25px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.contact-box h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 25px;
+}
+
+.contact-box p {
+    color: var(--gray);
+    font-size: 19px;
+    margin: 20px 0 30px;
+    line-height: 1.7;
+}
+
+.socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.socials a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    transition: .3s;
+}
+
+.socials a:hover {
+    color: var(--red);
+    border-color: var(--red);
+    box-shadow: 0 0 15px rgba(255,36,76,.15);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 20px;
+    border-top: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+footer span {
+    color: var(--red);
+}
+
+/* ANIMATION */
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px var(--red);
+    }
+    50% {
+        opacity: .3;
+        box-shadow: 0 0 2px var(--red);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principles {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    section {
+        padding: 75px 5%;
+    }
+
+    .about-box {
+        padding: 25px;
+    }
+
+    .about-box p {
+        font-size: 17px;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: 2px;
+    }
+
+    .hero h2 {
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid-bg"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">GRAY<span>CRY</span></div>
+
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero">
+    <div class="hero-content">
+
+        <div class="status">
+            <span class="status-dot"></span>
+            NEUTRAL ENTITY
+        </div>
+
+        <h1>GRAY<span>CRY</span></h1>
+
+        <h2>INDEPENDENT CYBER ENTHUSIAST</h2>
+
+        <p>
+            I walk between light and shadow.
+            Not seeking chaos, but understanding the system.
+            Knowledge is my strength, and responsibility is my code.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+                EXPLORE PROJECTS
+            </a>
+
+            <a href="#about" class="btn btn-outline">
+                KNOW MORE
+            </a>
+        </div>
+
+    </div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="section-title">
+        <small>01 / IDENTITY</small>
+        <h2>ABOUT <span>ME</span></h2>
+        <p>Who is GrayCry?</p>
+    </div>
+
+    <div class="about-box">
+
+        <p>
+            I am <strong>GrayCry</strong>, an independent technology
+            enthusiast with an interest in cybersecurity,
+            digital systems, and creative development.
+            <br><br>
+
+            I believe that knowledge should be used to help,
+            protect, and create something meaningful.
+            I respect those who respect me, and I stand firm
+            when my boundaries are crossed.
+            <br><br>
+
+            I do not seek unnecessary conflict.
+            I prefer understanding the system rather than
+            destroying what others have built.
+            <br><br>
+
+            <strong>
+            Neutral in position. Responsible in action.
+            </strong>
+        </p>
+
+        <div class="principles">
+
+            <div class="principle">
+                <h3>NEUTRAL</h3>
+                <p>Neither light nor darkness defines my path.</p>
+            </div>
+
+            <div class="principle">
+                <h3>RESPECT</h3>
+                <p>I help those who seek knowledge with good intentions.</p>
+            </div>
+
+            <div class="principle">
+                <h3>BOUNDARIES</h3>
+                <p>Peace is valuable, but self-protection matters.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="projects">
+
+    <div class="section-title">
+        <small>02 / DEVELOPMENT</small>
+        <h2>MY <span>PROJECTS</span></h2>
+        <p>Ideas built in the digital world.</p>
+    </div>
+
+    <div class="project-grid">
+
+        <!-- VERAXI -->
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT_001</div>
+
+            <h3>VERAXI</h3>
+
+            <p>
+                A collection of cybersecurity tools and
+                experimental utilities designed for learning,
+                system analysis, and authorized security testing.
+                Built with curiosity and a focus on responsible
+                technology.
+            </p>
+
+            <div class="team">
+                BY GRAYCRY / AXELY / DIZY
+            </div>
+
+            <span class="project-tag">
+                SECURITY TOOLKIT
+            </span>
+
+        </div>
+
+        <!-- FALLEN ANGEL -->
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT_002</div>
+
+            <h3>FALLEN ANGEL</h3>
+
+            <p>
+                A network resilience concept focused on
+                server monitoring, availability testing,
+                and identifying weaknesses in controlled
+                environments. Currently under development.
+            </p>
+
+            <div class="team">
+                BY AXELY
+            </div>
+
+            <span class="project-tag">
+                TEMPORARILY ON HOLD
+            </span>
+
+        </div>
+
+        <!-- TRAXS -->
+
+        <div class="project-card">
+
+            <div class="project-number">PROJECT_003</div>
+
+            <h3>TRAXS</h3>
+
+            <p>
+                A defensive network security concept
+                designed to detect suspicious traffic,
+                help mitigate DDoS incidents, and improve
+                system resilience through responsible
+                incident response.
+            </p>
+
+            <div class="team">
+                BY AXELY / GRAYCRY
+            </div>
+
+            <span class="project-tag">
+                NETWORK DEFENSE
+            </span>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="section-title">
+        <small>03 / KNOWLEDGE</small>
+        <h2>TECH <span>INTERESTS</span></h2>
+        <p>Areas I explore and continue to learn.</p>
+    </div>
+
+    <div class="skills-container">
+
+        <div class="skill">
+            <h3>CYBERSECURITY</h3>
+            <p>
+                Learning about digital security,
+                system protection, and responsible
+                vulnerability research.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>DEVELOPMENT</h3>
+            <p>
+                Exploring code, software concepts,
+                and building useful digital projects.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>NETWORKING</h3>
+            <p>
+                Understanding network architecture,
+                traffic behavior, and system reliability.
+            </p>
+        </div>
+
+        <div class="skill">
+            <h3>TECHNOLOGY</h3>
+            <p>
+                Interested in operating systems,
+                digital tools, and creative experiments.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-title">
+        <small>04 / CONNECTION</small>
+        <h2>CONTACT <span>ME</span></h2>
+        <p>Connect with GrayCry.</p>
+    </div>
+
+    <div class="contact-box">
+
+        <h3>THE SIGNAL IS OPEN</h3>
+
+        <p>
+            For collaboration, project discussion,
+            or sharing knowledge, you can find me
+            through my social platforms.
+        </p>
+
+        <div class="socials">
+
+            <!-- GANTI LINK DI BAWAH INI -->
+
+            <a href="https://github.com/USERNAME"
+               target="_blank">
+                GitHub
+            </a>
+
+            <a href="https://discord.com/users/USERID"
+               target="_blank">
+                Discord
+            </a>
+
+            <a href="https://youtube.com/@USERNAME"
+               target="_blank">
+                YouTube
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 <span>GRAYCRY</span> —
+        STAY NEUTRAL. THINK WISELY.
+    </p>
+</footer>
+
+<!-- PARTICLE EFFECT -->
+
+<script>
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+for (let i = 0; i < 65; i++) {
+    particles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        size: Math.random() * 2 + 0.5,
+        speed: Math.random() * 0.4 + 0.1,
+        opacity: Math.random() * 0.6 + 0.2
+    });
+}
+
+function animateParticles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+
+        ctx.fillStyle =
+            `rgba(255, 36, 76, ${p.opacity})`;
+
+        ctx.fill();
+    });
+
+    requestAnimationFrame(animateParticles);
+}
+
+animateParticles();
+</script>
+
+</body>
+</html>
